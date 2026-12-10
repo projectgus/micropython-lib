@@ -65,7 +65,7 @@ def _central_irq(event, data):
             _active_scanner._event.set()
         except MemoryError:
             # Growing the _active_scanner queue (doubling the list) may result in a MemoryError.
-            # Don't raise (which disables bluetooth.irq) in this case, only log the error.
+            # Don't raise (which disables BLE.irq) in this case, only log the error.
             log_error("scan result lost due to MemoryError")
     elif event == _IRQ_SCAN_DONE:
         if not _active_scanner:
