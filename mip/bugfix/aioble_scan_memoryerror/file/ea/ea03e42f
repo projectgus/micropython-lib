@@ -66,6 +66,9 @@ def _central_irq(event, data):
         except MemoryError:
             # Growing the _active_scanner queue (doubling the list) may result in a MemoryError.
             # Raising from here would disable BLE.irq, so log the error and continue.
+            #
+            # If you see this log line, either you have a lot of BLE scan results or something
+            # else in your program is starving the asyncio task which processes these.
             log_error("scan result lost due to MemoryError")
     elif event == _IRQ_SCAN_DONE:
         if not _active_scanner:
